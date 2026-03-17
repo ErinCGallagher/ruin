@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 using System.Collections;
 
 public class CompleteMenu : MonoBehaviour {
@@ -21,7 +22,7 @@ public class CompleteMenu : MonoBehaviour {
 	
 	// Update is called once per frame
 	void Update () {
-		if (Application.loadedLevelName == "StartMenu")
+		if (SceneManager.GetActiveScene().name == "StartMenu")
 			Destroy (gameObject);
 	
 	}

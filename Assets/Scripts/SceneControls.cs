@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 using System.Collections;
 
 public class SceneControls : MonoBehaviour {
@@ -20,13 +21,14 @@ public class SceneControls : MonoBehaviour {
 		if (controller == null) {
 			DontDestroyOnLoad(transform.gameObject);
 			controller = this;
-
+			SceneManager.sceneLoaded += OnSceneLoaded;
 		} else if (controller != this) {
 			Destroy(gameObject);
 		}
+	}
 
-
-
+	void OnDestroy() {
+		SceneManager.sceneLoaded -= OnSceneLoaded;
 	}
 	void Start () {
 		GetPauseMenu();
@@ -37,7 +39,7 @@ public class SceneControls : MonoBehaviour {
 	}
 
 	void Update () {
-		if (Application.loadedLevelName == "StartMenu") { //Destroys controller if moving back to main menu.
+		if (SceneManager.GetActiveScene().name == "StartMenu") { //Destroys controller if moving back to main menu.
 			enablePause = false;
 			Destroy (gameObject);
 		}
@@ -75,14 +77,14 @@ public class SceneControls : MonoBehaviour {
 			pauseMenu.SetActive(false);
 	}
 
-	void OnLevelWasLoaded(int level) {
+	void OnSceneLoaded(Scene scene, LoadSceneMode mode) {
 		SetPause(false);
 		enablePause = true;
 	}
 	
 
 	public void ResetScene() { //Reload current scene and disables the pause if the game was when the reset command was given
-		Application.LoadLevel (Application.loadedLevelName);
+		SceneManager.LoadScene(SceneManager.GetActiveScene().name);
 		SetPause(false);
 		enablePause = true;
 	}
@@ -90,7 +92,7 @@ public class SceneControls : MonoBehaviour {
 	public void setCompleteMenu(GameObject menu, Text[] scores) {
 		levelCompleteMenu = menu;
 
-		if (Application.loadedLevelName == "Level3") {
+		if (SceneManager.GetActiveScene().name == "Level3") {
 				score = scores [3];
 				aScore = scores [2];
 		} else {

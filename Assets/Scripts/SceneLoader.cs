@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.SceneManagement;
 using System.Collections;
 
 public class SceneLoader: MonoBehaviour {
@@ -9,20 +10,21 @@ public class SceneLoader: MonoBehaviour {
 	public void loadScene(string scene) { //Loads the scene with the name given
 		if (scene == "StartMenu")
 			Destroy(gameObject.GetComponent<SceneControls>().pauseMenu);
-		Application.LoadLevel(scene);
+		SceneManager.LoadScene(scene);
 	}
 
 	public void loadNextScene() {
-		if (Application.loadedLevel < finalSceneIndex) {
+		int currentIndex = SceneManager.GetActiveScene().buildIndex;
+		if (currentIndex < finalSceneIndex) {
 			if (gameObject != null && gameObject.GetComponent<SceneControls>() != null) {
 				gameObject.GetComponent<SceneControls>().enablePause = true;
 				gameObject.GetComponent<SceneControls>().paused = false;
 			}
-			Application.LoadLevel (Application.loadedLevel + 1);
+			SceneManager.LoadScene(currentIndex + 1);
 		} else {
 			Debug.Log ("LOADING MENU");
-			Debug.Log (Application.loadedLevel);
-			Application.LoadLevel (0);
+			Debug.Log (currentIndex);
+			SceneManager.LoadScene(0);
 		}
 	}
 
