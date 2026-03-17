@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.SceneManagement;
 using System.Collections;
 
 public class PauseMenu : MonoBehaviour {
@@ -19,7 +20,7 @@ public class PauseMenu : MonoBehaviour {
 	
 	// Update is called once per frame
 	void Update () {
-		if (Application.loadedLevelName == "StartMenu") {
+		if (SceneManager.GetActiveScene().name == "StartMenu") {
 			Debug.Log ("Okay");
 			menu = null;
 			Destroy (gameObject);
